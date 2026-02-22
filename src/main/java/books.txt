@@ -1,0 +1,8 @@
+1,The Great Gatsby,Fiction,12.99
+2,Java Programming,Technical,45.50
+3,Clean Code,Technical,38.75
+4,The Hobbit,Fantasy,15.99
+5,1984,Science Fiction,11.50
+6,To Kill a Mockingbird,Fiction,10.99
+7,The Pragmatic Programmer,Technical,42.99
+8,Design Patterns,Technical,54.99

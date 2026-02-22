@@ -1,0 +1,6 @@
+1,The Great,Fiction,15.0
+2,Java Programming,Technical,22.0
+3,Clean Code,Technical,32.0
+4,The Hobbit,Fantasy,14.0
+5,1984,Fiction,11.0
+6,To Kill a Mockingbird,Fiction,10.0

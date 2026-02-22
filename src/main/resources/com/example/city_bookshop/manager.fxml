@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700" prefWidth="900" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.example.city_bookshop.controller.ManagerController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="20" />
+            </padding>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Label fx:id="welcomeLabel" style="-fx-font-size:14px; -fx-text-fill: #3c2c21;" text="Welcome" HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleLogout" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-cursor: hand;" text="Logout" />
+            </HBox>
+
+            <Label style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill: #3c2c21;" text="Manager Panel" />
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="10" />
+            </padding>
+
+            <!-- Books Tab -->
+            <Tab text="Books Management">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <HBox alignment="CENTER" spacing="10">
+                        <TextField fx:id="searchField" promptText="Search Book Name, Category, Price...." style="-fx-padding: 8px;" HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleSearchBooks" style="-fx-background-color: #93773e; -fx-text-fill: white; -fx-padding: 8px 15px; -fx-cursor: hand;" text="Search" />
+                        <Button onAction="#handleRefresh" style="-fx-background-color: #666; -fx-text-fill: white; -fx-padding: 8px 15px; -fx-cursor: hand;" text="Refresh" />
+                    </HBox>
+
+                    <TableView fx:id="bookTable" prefHeight="250" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
+                            <TableColumn fx:id="nameColumn" prefWidth="250" text="Book Name" />
+                            <TableColumn fx:id="categoryColumn" prefWidth="150" text="Category" />
+                            <TableColumn fx:id="priceColumn" prefWidth="100" text="Price" />
+                        </columns>
+                    </TableView>
+
+                    <TitledPane expanded="true" text="Add / Edit Book">
+                        <GridPane hgap="10" vgap="10">
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="10" />
+                            </padding>
+
+                            <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="idField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="categoryField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <TextField fx:id="priceField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                            <HBox spacing="10" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                                <Button onAction="#handleAddBook" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8px 15px; -fx-cursor: hand;" text="Add Book" />
+                                <Button onAction="#handleDeleteBook" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-padding: 8px 15px; -fx-cursor: hand;" text="Delete Selected" />
+                            </HBox>
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </TitledPane>
+
+                    <Label fx:id="statusLabel" style="-fx-text-fill: #666; -fx-font-size: 12px;" />
+                </VBox>
+            </Tab>
+
+            <!-- Users Tab -->
+            <Tab text="User Management">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <TitledPane expanded="true" text="Create New User">
+                        <GridPane hgap="10" vgap="10">
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="10" />
+                            </padding>
+
+                            <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="newUserField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <PasswordField fx:id="newPassField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Role:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <ComboBox fx:id="roleBox" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Button onAction="#handleCreateUser" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8px 15px; -fx-cursor: hand;" text="Create User" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </TitledPane>
+
+                    <Label style="-fx-text-fill: #666; -fx-font-style: italic;" text="Note: Users are saved to users.txt file" />
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,38 @@
+/* LoginDesing.css */
+.left-form {
+    -fx-background-color: linear-gradient(to bottom right, #3c2c21, #93773e);
+}
+
+.close {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.close:hover {
+    -fx-background-color: #ff496a;
+}
+
+.textfield {
+    -fx-background-color: linear-gradient(to bottom, #efefef, #eee);
+    -fx-background-radius: 4px;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 12px;
+}
+
+.textfield:focused {
+    -fx-background-color: white;
+    -fx-border-color: linear-gradient(to top right, #3c2c21, #93773e);
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+}
+
+.login-btn {
+    -fx-background-color: linear-gradient(to bottom right, #3c2c21, #93773e);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 20px;
+}
